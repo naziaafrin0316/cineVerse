@@ -1,3 +1,4 @@
+
 var registerForm = document.getElementById("register-container");
 
 var registerMessage = document.getElementById("register-message");
@@ -238,20 +239,3 @@ registerForm.addEventListener("change", function (event) {
     }
 
 });
-
-
-// Back to Top Click Event
-var backToTopButton = document.querySelector(".back-to-top");
-
-if (backToTopButton) {
-
-    backToTopButton.addEventListener("click", function () {
-
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
-
-    });
-
-}

@@ -1,3 +1,4 @@
+
 var loginForm = document.getElementById("login-container");
 var loginMessage = document.getElementById("login-message");
 
@@ -58,20 +59,3 @@ loginForm.addEventListener("input", function () {
 loginForm.addEventListener("change", function () {
     loginMessage.innerHTML = "";
 });
-
-
-// Back to Top Button
-var backToTopButton = document.querySelector(".back-to-top");
-
-if (backToTopButton) {
-
-    backToTopButton.addEventListener("click", function () {
-
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
-
-    });
-
-}

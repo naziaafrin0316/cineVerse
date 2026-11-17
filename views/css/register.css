@@ -1,3 +1,4 @@
+
 /* General Styling */
 * {
     box-sizing: border-box;
@@ -166,25 +167,6 @@ body {
     margin-top: 10px;
 }
 
-/* Back to Top Button */
-.back-to-top {
-    position: fixed;
-    right: 20px;
-    bottom: 20px;
-    background-color: #e50914;
-    color: white;
-    border: none;
-    border-radius: 50%;
-    width: 42px;
-    height: 42px;
-    font-size: 22px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-}
-
-.back-to-top:hover {
-    background-color: #b80710;
-}
 /* Individual Field Error Messages */
 .field-error {
     color: #e50914;

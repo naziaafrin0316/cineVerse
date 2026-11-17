@@ -1,3 +1,4 @@
+
 /* General Styling */
 * {
     font-family: Arial, sans-serif;
@@ -116,25 +117,6 @@ select:focus {
 
 /* Hover Effect */
 .submit-button:hover {
-    background-color: #b20710;
-}
-
-/* Fixed Positioning */
-.back-to-top {
-    position: fixed;
-    right: 20px;
-    bottom: 20px;
-    z-index: 10;
-    padding: 10px 14px;
-    background-color: #e50914;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background-color 0.3s;
-}
-
-.back-to-top:hover {
     background-color: #b20710;
 }
 
