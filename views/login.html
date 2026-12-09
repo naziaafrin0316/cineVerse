@@ -16,7 +16,7 @@
 
     <main class="main-content">
 
-        <form id="login-container" novalidate>
+        <form id="login-container" method="POST" action="../controllers/login.php" novalidate>
 
             <span class="login-badge">CineVerse</span>
 
@@ -33,6 +33,7 @@
                     id="email"
                     name="email"
                     placeholder="Enter your email"
+                    required
                 >
 
             </div>
@@ -46,6 +47,7 @@
                     id="password"
                     name="password"
                     placeholder="Enter your password"
+                    required
                 >
 
             </div>
@@ -56,18 +58,14 @@
 
                 <select id="role" name="role" required>
 
-                    <option value="">Select User Category</option>
+                    <option value="" selected>Select User Category</option>
                     <option value="admin">Admin</option>
                     <option value="customer">Customer</option>
                     <option value="staff">Staff</option>
-                    <option value="food_staff">Food Staff</option>
 
                 </select>
 
             </div>
-
-            <!-- JavaScript Validation Messages -->
-            <p id="login-message" aria-live="polite"></p>
 
             <input
                 type="submit"
@@ -75,16 +73,11 @@
                 value="Login"
             >
 
-            <a href="home.html">
-                Don't have an account? You can register from the home page
-            </a>
+            <a href="home.html">Don't have an account? Register here</a>
 
         </form>
 
     </main>
-
-    <!-- External JavaScript -->
-    <script src="./js/login-validation.js"></script>
 
 </body>
 
