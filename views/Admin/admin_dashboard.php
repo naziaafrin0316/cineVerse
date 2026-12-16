@@ -1,16 +1,32 @@
+<?php
+
+session_start();
+
+if (!isset($_SESSION["admin_id"]) || $_SESSION["user_role"] != "admin") {
+
+    header("Location: admin_login.php");
+    exit;
+}
+
+$adminName = htmlspecialchars($_SESSION["admin_name"]);
+
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Admin Dashboard - CineVerse</title>
+
     <link rel="stylesheet" href="../css/style.css">
+
 </head>
 
 <body>
-
-    <!-- Navigation Bar -->
 
     <div class="navbar">
 
@@ -18,71 +34,64 @@
             CineVerse
         </div>
 
+
         <div class="nav-links">
 
-            <a href="admin_dashboard.html">
+            <a href="/cineVerse/cineVerse/views/Admin/admin_dashboard.php">
                 Dashboard
             </a>
 
-            <a href="add_staff.html">
+            <a href="/cineVerse/cineVerse/views/Admin/add_staff.php">
                 Add Staff
             </a>
 
-            <a href="update_staff.html">
+            <a href="/cineVerse/cineVerse/controllers/updateStaff.php">
                 Update Staff
             </a>
 
-            <a href="manage_staff.html">
+            <a href="/cineVerse/cineVerse/controllers/manageStaff.php">
                 Manage Staff
             </a>
 
-            <a href="delete_staff.html">
+            <a href="/cineVerse/cineVerse/controllers/deleteStaff.php">
                 Delete Staff
             </a>
 
-            <a href="manage_customers.html">
+            <a href="/cineVerse/cineVerse/controllers/manageCustomers.php">
                 Manage Customers
             </a>
-
         </div>
 
-        <div class="user">
-
-            CineVerse Admin ||
-            <a href="../login.html">Logout</a>
-        </div>
 
     </div>
 
+    <div class="user">
 
-    <!-- Main Content -->
+        Welcome, <?php echo $adminName; ?> ||
+
+        <a href="../../controllers/logout.php">Logout</a>
+
+    </div>
+
+    </div>
 
     <div class="main-content">
 
         <div class="dashboard-container">
 
-            <h1>
-                Admin Dashboard
-            </h1>
+            <h1>Admin Dashboard</h1>
 
-            <p>
-                Welcome, CineVerse Admin
-            </p>
+            <p>Welcome, <?php echo $adminName; ?></p>
 
         </div>
 
     </div>
 
-
-    <!-- Footer -->
-
     <div class="footer">
 
         <div class="footer-left">
 
-            <h1>
-                CineVerse
-            </h1>
+            <h1>CineVerse</h1>
 
             <p>
                 Level 8 of the Bashundhara City Shopping<br>
@@ -92,20 +101,13 @@
 
         </div>
 
-
         <div class="footer-right">
 
-            <h1>
-                Contact
-            </h1>
+            <h1>Contact</h1>
 
-            <p>
-                cineverse@gmail.com
-            </p>
+            <p>cineverse@gmail.com</p>
 
-            <p>
-                017xxxxxxxx
-            </p>
+            <p>017xxxxxxxx</p>
 
         </div>
 
