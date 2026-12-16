@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 
 <?php
 
@@ -52,3 +53,127 @@ if (isset($_POST["register"])) {
 }
 
 ?>
+=======
+<?php
+include "../CONTROL/customerregister_control.php";
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Customer Registration</title>
+<<<<<<<< HEAD:VIEW/Customer/customerregister.html
+    <link rel="stylesheet" href="CSS/style.css">
+   
+========
+    <link rel="stylesheet" href="../CSS/style.css">
+>>>>>>>> bb2e6ea (Add new cineVerse files):VIEW/Customer/view/customerregister.php
+</head>
+
+<body>
+
+    <h1>MovieBook</h1>
+    <h2>Customer Registration Form</h2>
+
+    <p>Create an account to book movie tickets.</p>
+
+<<<<<<<< HEAD:VIEW/Customer/customerregister.html
+    <form action="CONTROL/customerregister_control.php" method="post">
+========
+    <form action="" method="POST">
+>>>>>>>> bb2e6ea (Add new cineVerse files):VIEW/Customer/view/customerregister.php
+
+        <!-- Full Name -->
+        <label for="fullname">Full Name:</label>
+        <br>
+
+        <input type="text" id="fullname"
+        name="fullname"
+<<<<<<<< HEAD:VIEW/Customer/customerregister.html
+        placeholder="Enter your full name">
+========
+        placeholder="Enter your full name"
+        value="<?php echo htmlspecialchars($name ?? ''); ?>">
+
+        <br>
+
+        <span style="color:red;">
+            <?php echo $nameError; ?>
+        </span>
+
+>>>>>>>> bb2e6ea (Add new cineVerse files):VIEW/Customer/view/customerregister.php
+        <br><br>
+
+
+        <!-- Phone Number -->
+        <label for="phone">Phone Number:</label>
+        <br>
+
+        <input type="tel" id="phone"
+        name="phone"
+        placeholder="01XXXXXXXXX"
+        inputmode="numeric"
+        minlength="11"
+        maxlength="11"
+        pattern="[0-9]{11}"
+        title="Enter exactly 11 digits"
+<<<<<<<< HEAD:VIEW/Customer/customerregister.html
+        >
+========
+        value="<?php echo htmlspecialchars($phone ?? ''); ?>">
+
+        <br>
+
+        <span style="color:red;">
+            <?php echo $phoneError; ?>
+        </span>
+
+>>>>>>>> bb2e6ea (Add new cineVerse files):VIEW/Customer/view/customerregister.php
+        <br><br>
+
+
+        <!-- Password -->
+        <label for="password">Password:</label>
+        <br>
+
+        <input type="password" id="password"
+        name="password"
+        placeholder="Create a password">
+<<<<<<<< HEAD:VIEW/Customer/customerregister.html
+        <br><br>
+
+        <input type="submit" name="register" value="Register">
+        <input type="reset" value="Clear Form">
+
+    </form>
+    <p id="message"></p>
+========
+
+        <br>
+
+        <span style="color:red;">
+            <?php echo $passwordError; ?>
+        </span>
+
+        <br><br>
+
+
+        <input type="submit" name="register" value="Register">
+
+        <input type="reset" value="Clear Form">
+
+    </form>
+
+    <p id="message"></p>
+
+>>>>>>>> bb2e6ea (Add new cineVerse files):VIEW/Customer/view/customerregister.php
+    <hr>
+
+    <p>Already have an account?</p>
+
+    <script src="JS/script.js"></script>
+
+</body>
+</html>
+>>>>>>> bb2e6ea (Add new cineVerse files)
