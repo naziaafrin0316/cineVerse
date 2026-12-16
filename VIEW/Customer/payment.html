@@ -2,7 +2,8 @@
 <html>
 <head>
     <title>Payment Details</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="CSS/style.css">
+
 </head>
 <body>
 
@@ -25,22 +26,22 @@
     <form action="payment-success.html" method="get">
 
         Name:
-        <input type="text" name="customer_name" required>
+        <input type="text" name="customer_name" >
         <br><br>
 
         Email:
-        <input type="email" name="email" required>
+        <input type="email" name="email" >
         <br><br>
 
         Phone Number:
-        <input type="tel" name="phone" required>
+        <input type="tel" name="phone" >
         <br><br>
 
 
         <h3>Select Payment Method</h3>
 
         <input type="radio" name="payment_method"
-        value="bKash" required>
+        value="bKash" >
         bKash
         <br><br>
 
@@ -112,6 +113,7 @@
     <br><br>
 
     <a href="upcoming.html">Back to Home</a>
+    <script src="JS/script.js"></script>
 
 </body>
 </html>
