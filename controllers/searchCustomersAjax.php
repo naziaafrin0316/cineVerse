@@ -1,12 +1,13 @@
-
 <?php
 
 session_start();
 
 header("Content-Type: application/json; charset=utf-8");
 
-if (!isset($_SESSION["admin_id"]) || $_SESSION["user_role"] !== "admin") {
-
+if (
+    !isset($_SESSION["admin_id"]) ||
+    ($_SESSION["user_role"] ?? "") !== "admin"
+) {
     http_response_code(401);
 
     echo json_encode([
@@ -19,7 +20,8 @@ if (!isset($_SESSION["admin_id"]) || $_SESSION["user_role"] !== "admin") {
 
 require_once __DIR__ . "/../models/adminCustomerModel.php";
 
-$searchTerm = trim($_GET["search"] ?? "");
+$searchInput = $_GET["search"] ?? "";
+$searchTerm = is_string($searchInput) ? trim($searchInput) : "";
 
 $customerList = getAdminCustomerList($searchTerm);
 

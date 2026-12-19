@@ -65,6 +65,10 @@ $success = $success ?? "";
                 Manage Customers
             </a>
 
+            <a href="/cineVerse/cineVerse/controllers/adminPaymentHistory.php">
+                All Payments
+            </a>
+
         </div>
 
         <div class="user">

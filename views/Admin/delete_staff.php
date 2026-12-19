@@ -1,3 +1,4 @@
+
 <?php
 
 if (session_status() === PHP_SESSION_NONE) {
@@ -5,7 +6,7 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 if (!isset($_SESSION["admin_id"]) || $_SESSION["user_role"] !== "admin") {
-    header("Location: admin_login.php");
+    header("Location: /cineVerse/cineVerse/views/login.html");
     exit;
 }
 
@@ -25,20 +26,17 @@ $success = $success ?? "";
 
     <title>Delete Staff - CineVerse</title>
 
-    <link rel="stylesheet" href="../views/css/style.css">
+    <link rel="stylesheet" href="/cineVerse/cineVerse/views/css/style.css">
 
 </head>
 
 <body>
-
-    <!-- Navigation Bar -->
 
     <div class="navbar">
 
         <div class="logo">
             CineVerse
         </div>
-
 
         <div class="nav-links">
 
@@ -66,21 +64,25 @@ $success = $success ?? "";
                 Manage Customers
             </a>
 
-        </div>
+            <a href="/cineVerse/cineVerse/controllers/adminPaymentHistory.php">
+                All Payments
+            </a>
 
+        </div>
 
         <div class="user">
 
-            Welcome, <?php echo htmlspecialchars($_SESSION["admin_name"]); ?> ||
+            Welcome,
+            <?php echo htmlspecialchars($_SESSION["admin_name"]); ?> ||
 
-            <a href="logout.php">Logout</a>
+            <a href="/cineVerse/cineVerse/controllers/logout.php">
+                Logout
+            </a>
 
         </div>
 
     </div>
 
-
-    <!-- Main Content -->
 
     <div class="main-content">
 
@@ -114,17 +116,11 @@ $success = $success ?? "";
                     <tr>
 
                         <th>ID</th>
-
                         <th>Name</th>
-
                         <th>Email</th>
-
                         <th>Phone</th>
-
                         <th>Gender</th>
-
                         <th>Status</th>
-
                         <th>Action</th>
 
                     </tr>
@@ -167,13 +163,15 @@ $success = $success ?? "";
 
                                     <form
                                         method="POST"
-                                        action="deleteStaff.php"
-                                        onsubmit="return confirm('Are you sure you want to delete this staff member?');">
+                                        action="/cineVerse/cineVerse/controllers/deleteStaff.php"
+                                        onsubmit="return confirm('Are you sure you want to delete this staff member?');"
+                                    >
 
                                         <input
                                             type="hidden"
                                             name="staff_id"
-                                            value="<?php echo $staff["staff_id"]; ?>">
+                                            value="<?php echo (int)$staff["staff_id"]; ?>"
+                                        >
 
                                         <button type="submit">
                                             Delete
@@ -207,8 +205,6 @@ $success = $success ?? "";
 
     </div>
 
-
-    <!-- Footer -->
 
     <div class="footer">
 

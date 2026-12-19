@@ -1,3 +1,4 @@
+
 <?php
 
 if (session_status() === PHP_SESSION_NONE) {
@@ -29,6 +30,7 @@ $values = $values ?? [];
     <title>Update Staff - CineVerse</title>
 
     <link rel="stylesheet" href="/cineVerse/cineVerse/views/css/style.css">
+
 </head>
 
 <body>
@@ -38,7 +40,6 @@ $values = $values ?? [];
         <div class="logo">
             CineVerse
         </div>
-
 
         <div class="nav-links">
 
@@ -66,13 +67,19 @@ $values = $values ?? [];
                 Manage Customers
             </a>
 
+            <a href="/cineVerse/cineVerse/controllers/adminPaymentHistory.php">
+                All Payments
+            </a>
+
         </div>
 
         <div class="user">
 
             Welcome, <?php echo htmlspecialchars($_SESSION["admin_name"]); ?> ||
 
-            <a href="logout.php">Logout</a>
+            <a href="../../controllers/logout.php">
+                Logout
+            </a>
 
         </div>
 
@@ -144,7 +151,6 @@ $values = $values ?? [];
 
 
             <?php if ($selectedStaff) { ?>
-
 
                 <?php
 

@@ -1,3 +1,4 @@
+
 <?php
 
 session_start();
@@ -39,7 +40,6 @@ unset($_SESSION["add_staff_values"]);
 
         <div class="logo">CineVerse</div>
 
-
         <div class="nav-links">
 
             <a href="/cineVerse/cineVerse/views/Admin/admin_dashboard.php">
@@ -64,6 +64,10 @@ unset($_SESSION["add_staff_values"]);
 
             <a href="/cineVerse/cineVerse/controllers/manageCustomers.php">
                 Manage Customers
+            </a>
+
+            <a href="/cineVerse/cineVerse/controllers/adminPaymentHistory.php">
+                All Payments
             </a>
 
         </div>
