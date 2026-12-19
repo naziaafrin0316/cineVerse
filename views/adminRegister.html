@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Register - CineVerse</title>
+    <title>Admin Registration - CineVerse</title>
 
     <link rel="stylesheet" href="./css/register.css">
 </head>
@@ -27,17 +27,23 @@
 
     <main class="main-content">
 
-        <form id="register-container" method="POST" action="../controllers/adminRegister.php" novalidate>
+        <form
+            id="register-container"
+            method="POST"
+            action="../controllers/adminRegister.php"
+            novalidate
+        >
 
             <span class="register-badge">CineVerse</span>
 
-            <h1 class="register-title">Create Account</h1>
+            <h1 class="register-title">Create Admin Account</h1>
 
             <p class="register-description">
-                Join CineVerse and book your favorite movies.
+                Create the initial CineVerse administrator account.
             </p>
 
-            <!-- Full Name -->
+            <p id="register-message" class="register-message" role="alert"></p>
+
             <div class="form-group">
 
                 <label for="fullname">Full Name</label>
@@ -47,13 +53,13 @@
                     id="fullname"
                     name="fullname"
                     placeholder="Enter your full name"
+                    required
                 >
 
                 <p id="fullname-error" class="field-error"></p>
 
             </div>
 
-            <!-- Email -->
             <div class="form-group">
 
                 <label for="email">Email Address</label>
@@ -63,29 +69,13 @@
                     id="email"
                     name="email"
                     placeholder="Enter your email"
+                    required
                 >
 
                 <p id="email-error" class="field-error"></p>
 
             </div>
 
-            <!-- Phone Number -->
-            <div class="form-group">
-
-                <label for="phone">Phone Number</label>
-
-                <input
-                    type="tel"
-                    id="phone"
-                    name="phone"
-                    placeholder="Enter your phone number"
-                >
-
-                <p id="phone-error" class="field-error"></p>
-
-            </div>
-
-            <!-- Password -->
             <div class="form-group">
 
                 <label for="password">Password</label>
@@ -95,38 +85,36 @@
                     id="password"
                     name="password"
                     placeholder="Create a password"
+                    required
                 >
 
                 <p id="password-error" class="field-error"></p>
 
             </div>
 
-            <!-- Confirm Password -->
             <div class="form-group">
 
-                <label for="confirm-password">Confirm Password</label>
+                <label for="confirm_password">Confirm Password</label>
 
                 <input
                     type="password"
-                    id="confirm-password"
+                    id="confirm_password"
                     name="confirm_password"
-                    placeholder="Re-enter your password"
+                    placeholder="Confirm your password"
+                    required
                 >
 
                 <p id="confirm-password-error" class="field-error"></p>
 
             </div>
 
-            <!-- Success Message -->
-            <p id="register-message" class="register-message"></p>
-
             <button type="submit" class="submit-button">
-                Create Account
+                Create Admin Account
             </button>
 
             <p class="login-link">
                 Already have an account?
-                <a href="login.html">Login here</a>
+                <a href="login.html?role=admin">Login here</a>
             </p>
 
         </form>
@@ -137,6 +125,61 @@
         <p>&copy; 2026 CineVerse. All rights reserved.</p>
     </footer>
 
-</body>
+    <script>
 
+        const form = document.getElementById("register-container");
+
+        const nameInput = document.getElementById("fullname");
+        const emailInput = document.getElementById("email");
+        const passwordInput = document.getElementById("password");
+        const confirmInput = document.getElementById("confirm_password");
+
+        const message = document.getElementById("register-message");
+
+        const params = new URLSearchParams(window.location.search);
+
+        if (params.has("error")) {
+            message.textContent = params.get("error");
+            message.style.color = "#e50914";
+        }
+
+        form.addEventListener("submit", function(event) {
+
+            message.textContent = "";
+
+            const name = nameInput.value.trim();
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
+            const confirmPassword = confirmInput.value;
+
+            if (name === "" || !/^[A-Za-z ]+$/.test(name)) {
+                event.preventDefault();
+                message.textContent = "Enter a valid name.";
+                return;
+            }
+
+            if (!emailInput.checkValidity() || email === "") {
+                event.preventDefault();
+                message.textContent = "Enter a valid email address.";
+                return;
+            }
+
+            if (password.length < 6 || !/[0-9]/.test(password)) {
+                event.preventDefault();
+                message.textContent =
+                    "Password must have at least 6 characters and one number.";
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                event.preventDefault();
+                message.textContent = "Passwords do not match.";
+                return;
+            }
+
+        });
+
+    </script>
+
+</body>
 </html>
