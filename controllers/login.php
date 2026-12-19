@@ -1,206 +1,217 @@
-
 <?php
 
-$errors = array(
-    "email" => "",
-    "password" => "",
-    "role" => ""
+session_start();
+
+require_once __DIR__ . "/../models/dbConnect.php";
+
+
+function returnToLogin($message, $email = "", $role = "")
+{
+    $query = http_build_query([
+        "error" => $message,
+        "email" => $email,
+        "role" => $role
+    ]);
+
+    header("Location: ../views/login.html?" . $query);
+    exit;
+}
+
+
+if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+    header("Location: ../views/login.html");
+    exit;
+}
+
+
+$email = trim($_POST["email"] ?? "");
+$password = $_POST["password"] ?? "";
+$role = strtolower(trim($_POST["role"] ?? ""));
+
+
+if ($email === "") {
+    returnToLogin("Email cannot be empty.", $email, $role);
+}
+
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    returnToLogin("Enter a valid email address.", $email, $role);
+}
+
+if ($password === "") {
+    returnToLogin("Password cannot be empty.", $email, $role);
+}
+
+
+$accountTypes = [
+
+    "admin" => [
+        "table" => "admin",
+        "id" => "admin_id",
+        "name" => "admin_name",
+        "email" => "admin_email",
+        "dashboard" => "../views/Admin/admin_dashboard.php"
+    ],
+
+    "customer" => [
+        "table" => "customer",
+        "id" => "customer_id",
+        "name" => "customer_name",
+        "email" => "customer_email",
+        "dashboard" => "../views/customer/customer_dashboard.php"
+    ],
+
+    "staff" => [
+        "table" => "staff",
+        "id" => "staff_id",
+        "name" => "staff_name",
+        "email" => "staff_email",
+        "dashboard" => "../views/staff/staff_dashboard.php"
+    ]
+
+];
+
+
+if (!isset($accountTypes[$role])) {
+    returnToLogin("Please select a valid user category.", $email, $role);
+}
+
+
+$config = $accountTypes[$role];
+
+$table = $config["table"];
+$idColumn = $config["id"];
+$nameColumn = $config["name"];
+$emailColumn = $config["email"];
+
+
+// Find the account in the selected category.
+$sql = "SELECT
+            $idColumn AS account_id,
+            $nameColumn AS account_name,
+            $emailColumn AS account_email,
+            password,
+            status
+        FROM $table
+        WHERE $emailColumn = ?
+        LIMIT 1";
+
+
+$stmt = $conn->prepare($sql);
+
+if (!$stmt) {
+    returnToLogin("Unable to process your login right now.", $email, $role);
+}
+
+
+$stmt->bind_param("s", $email);
+$stmt->execute();
+
+$result = $stmt->get_result();
+$account = $result->fetch_assoc();
+
+$stmt->close();
+
+
+if (
+    !$account ||
+    strtolower(trim((string)$account["status"])) !== "active"
+) {
+    returnToLogin("Invalid email or password, or your account is inactive.", $email, $role);
+}
+
+
+// Verify the account password.
+$storedPassword = (string)$account["password"];
+
+$passwordCorrect = password_verify($password, $storedPassword);
+
+
+// Support older plain-text passwords and upgrade them after login.
+$passwordInfo = password_get_info($storedPassword);
+$isAlreadyHashed = ($passwordInfo["algo"] !== null);
+
+if (
+    !$passwordCorrect &&
+    !$isAlreadyHashed &&
+    $storedPassword !== "" &&
+    hash_equals($storedPassword, $password)
+) {
+
+    $passwordCorrect = true;
+
+    $newPasswordHash = password_hash($password, PASSWORD_DEFAULT);
+
+    $updateSql = "UPDATE $table
+                  SET password = ?
+                  WHERE $idColumn = ?";
+
+    $updateStmt = $conn->prepare($updateSql);
+
+    if ($updateStmt) {
+
+        $updateStmt->bind_param(
+            "si",
+            $newPasswordHash,
+            $account["account_id"]
+        );
+
+        $updateStmt->execute();
+        $updateStmt->close();
+
+    }
+}
+
+
+if (!$passwordCorrect) {
+    returnToLogin("Invalid email or password.", $email, $role);
+}
+
+
+// Start a fresh authenticated session.
+session_regenerate_id(true);
+
+
+// Remove any previous role-specific authentication.
+unset(
+    $_SESSION["admin_id"],
+    $_SESSION["admin_name"],
+    $_SESSION["admin_email"],
+    $_SESSION["staff_id"],
+    $_SESSION["staff_name"],
+    $_SESSION["staff_email"],
+    $_SESSION["customer_id"],
+    $_SESSION["customer_name"],
+    $_SESSION["customer_email"]
 );
 
-$successMessage = "";
 
-$email = "";
-$password = "";
-$role = "";
+$_SESSION["user_role"] = $role;
 
 
-// Form Submit Event
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
+// Set the appropriate session variables.
+if ($role === "admin") {
 
-    // Get Form Values
-    $email = isset($_POST["email"]) ? trim($_POST["email"]) : "";
-    $password = isset($_POST["password"]) ? $_POST["password"] : "";
-    $role = isset($_POST["role"]) ? trim($_POST["role"]) : "";
+    $_SESSION["admin_id"] = $account["account_id"];
+    $_SESSION["admin_name"] = $account["account_name"];
+    $_SESSION["admin_email"] = $account["account_email"];
 
-    $trimmedPassword = trim($password);
+} elseif ($role === "staff") {
 
+    $_SESSION["staff_id"] = $account["account_id"];
+    $_SESSION["staff_name"] = $account["account_name"];
+    $_SESSION["staff_email"] = $account["account_email"];
 
-    // 1. Email Validation
-    if (empty($email)) {
+} elseif ($role === "customer") {
 
-        $errors["email"] = "Email cannot be empty.";
-
-    }
-    else if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-
-        $errors["email"] = "Enter a valid email address.";
-
-    }
-
-
-    // 2. Password Validation
-    if (empty($trimmedPassword)) {
-
-        $errors["password"] = "Password cannot be empty.";
-
-    }
-    else if (strlen($trimmedPassword) < 6) {
-
-        $errors["password"] = "Password must contain at least 6 characters.";
-
-    }
-
-
-    // 3. User Category Validation
-    if (empty($role)) {
-
-        $errors["role"] = "Please select a user category.";
-
-    }
-    else if (!in_array($role, array("admin", "customer", "staff"))) {
-
-        $errors["role"] = "Invalid user category.";
-
-    }
-
-
-    // Display Success Message
-    if (
-        empty($errors["email"]) &&
-        empty($errors["password"]) &&
-        empty($errors["role"])
-    ) {
-
-        $successMessage = "All login fields are valid!";
-
-    }
+    $_SESSION["customer_id"] = $account["account_id"];
+    $_SESSION["customer_name"] = $account["account_name"];
+    $_SESSION["customer_email"] = $account["account_email"];
 
 }
 
+
+// Redirect according to the selected role.
+header("Location: " . $config["dashboard"]);
+exit;
+
 ?>
-
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Login - CineVerse</title>
-
-    <!-- External CSS -->
-    <link rel="stylesheet" href="../views/css/login.css">
-</head>
-
-<body>
-
-    <main class="main-content">
-
-        <form id="login-container" method="POST" action="login.php" novalidate>
-
-            <span class="login-badge">CineVerse</span>
-
-            <h1 class="login-title">Login</h1>
-
-            <p class="login-description">Sign in to your account</p>
-
-
-            <!-- Email -->
-            <div class="form-group">
-
-                <label for="email">Email:</label>
-
-                <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    placeholder="Enter your email"
-                    value="<?php echo htmlspecialchars($email); ?>"
-                >
-
-                <p style="color: #e50914; font-size: 12px;">
-                    <?php echo htmlspecialchars($errors["email"]); ?>
-                </p>
-
-            </div>
-
-
-            <!-- Password -->
-            <div class="form-group">
-
-                <label for="password">Password:</label>
-
-                <input
-                    type="password"
-                    id="password"
-                    name="password"
-                    placeholder="Enter your password"
-                >
-
-                <p style="color: #e50914; font-size: 12px;">
-                    <?php echo htmlspecialchars($errors["password"]); ?>
-                </p>
-
-            </div>
-
-
-            <!-- User Category -->
-            <div class="form-group">
-
-                <label for="role">Login As:</label>
-
-                <select id="role" name="role">
-
-                    <option value="" <?php echo ($role == "") ? "selected" : ""; ?>>
-                        Select User Category
-                    </option>
-
-                    <option value="admin" <?php echo ($role == "admin") ? "selected" : ""; ?>>
-                        Admin
-                    </option>
-
-                    <option value="customer" <?php echo ($role == "customer") ? "selected" : ""; ?>>
-                        Customer
-                    </option>
-
-                    <option value="staff" <?php echo ($role == "staff") ? "selected" : ""; ?>>
-                        Staff
-                    </option>
-
-                </select>
-
-                <p style="color: #e50914; font-size: 12px;">
-                    <?php echo htmlspecialchars($errors["role"]); ?>
-                </p>
-
-            </div>
-
-
-            <!-- Success Message -->
-            <?php if ($successMessage != "") { ?>
-
-                <p style="color: green; text-align: center;">
-                    <?php echo htmlspecialchars($successMessage); ?>
-                </p>
-
-            <?php } ?>
-
-
-            <input
-                type="submit"
-                class="submit-button"
-                value="Login"
-            >
-
-
-            <a href="../views/home.html">
-                Don't have an account? Register here
-            </a>
-
-        </form>
-
-    </main>
-
-</body>
-
-</html>
