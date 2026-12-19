@@ -1,0 +1,13 @@
+.env
+.env.*
+*.sql
+*.log
+*.pem
+*.key
+/vendor/
+/node_modules/
+/cache/
+/tmp/
+/sessions/
+.DS_Store
+Thumbs.db
