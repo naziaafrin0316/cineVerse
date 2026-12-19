@@ -1,3 +1,4 @@
+
 <?php
 
 if (session_status() === PHP_SESSION_NONE) {
@@ -5,7 +6,7 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 if (!isset($_SESSION["admin_id"]) || $_SESSION["user_role"] !== "admin") {
-    header("Location: admin_login.php");
+    header("Location: /cineVerse/cineVerse/views/login.html");
     exit;
 }
 
@@ -24,20 +25,17 @@ $staffList = $staffList ?? [];
 
     <title>Manage Staff - CineVerse</title>
 
-    <link rel="stylesheet" href="../views/css/style.css">
+    <link rel="stylesheet" href="/cineVerse/cineVerse/views/css/style.css">
 
 </head>
 
 <body>
-
-    <!-- Navigation Bar -->
 
     <div class="navbar">
 
         <div class="logo">
             CineVerse
         </div>
-
 
         <div class="nav-links">
 
@@ -65,21 +63,24 @@ $staffList = $staffList ?? [];
                 Manage Customers
             </a>
 
-        </div>
+            <a href="/cineVerse/cineVerse/controllers/adminPaymentHistory.php">
+                All Payments
+            </a>
 
+        </div>
 
         <div class="user">
 
             Welcome, <?php echo htmlspecialchars($_SESSION["admin_name"]); ?> ||
 
-            <a href="logout.php">Logout</a>
+            <a href="/cineVerse/cineVerse/controllers/logout.php">
+                Logout
+            </a>
 
         </div>
 
     </div>
 
-
-    <!-- Main Content -->
 
     <div class="main-content">
 
@@ -90,18 +91,27 @@ $staffList = $staffList ?? [];
 
             <!-- Search Form -->
 
-            <form method="GET" action="manageStaff.php">
+            <form
+                method="GET"
+                action="/cineVerse/cineVerse/controllers/manageStaff.php"
+            >
 
                 <input
                     type="text"
                     name="search"
                     placeholder="Search by name or email"
                     value="<?php echo htmlspecialchars($searchTerm); ?>"
-                    style="width: 300px; padding: 10px; border: 1px solid #cccccc; border-radius: 5px;">
+                    style="width: 300px; padding: 10px; border: 1px solid #cccccc; border-radius: 5px;"
+                >
 
                 <button type="submit">Search</button>
 
-                <a href="manageStaff.php" class="button">Show All</a>
+                <a
+                    href="/cineVerse/cineVerse/controllers/manageStaff.php"
+                    class="button"
+                >
+                    Show All
+                </a>
 
             </form>
 
@@ -117,15 +127,10 @@ $staffList = $staffList ?? [];
                     <tr>
 
                         <th>ID</th>
-
                         <th>Name</th>
-
                         <th>Email</th>
-
                         <th>Phone</th>
-
                         <th>Gender</th>
-
                         <th>Status</th>
 
                     </tr>
@@ -188,8 +193,6 @@ $staffList = $staffList ?? [];
 
     </div>
 
-
-    <!-- Footer -->
 
     <div class="footer">
 

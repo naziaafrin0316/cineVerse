@@ -1,14 +1,17 @@
+
 <?php
 
 session_start();
 
-if (!isset($_SESSION["admin_id"]) || $_SESSION["user_role"] != "admin") {
-
-    header("Location: admin_login.php");
+if (
+    !isset($_SESSION["admin_id"]) ||
+    ($_SESSION["user_role"] ?? "") !== "admin"
+) {
+    header("Location: ../../views/login.html");
     exit;
 }
 
-$adminName = htmlspecialchars($_SESSION["admin_name"]);
+$adminName = $_SESSION["admin_name"] ?? "Admin";
 
 ?>
 
@@ -24,20 +27,91 @@ $adminName = htmlspecialchars($_SESSION["admin_name"]);
 
     <link rel="stylesheet" href="../css/style.css">
 
+    <style>
+
+        .admin-dashboard-container {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .admin-dashboard-container h1 {
+            color: #e50914;
+        }
+
+        .admin-dashboard-container p {
+            line-height: 1.6;
+        }
+
+        .admin-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .admin-links a {
+            display: inline-block;
+            padding: 12px 20px;
+            background: #e50914;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .admin-links a:hover {
+            background: #b20710;
+        }
+
+        .footer {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 25px;
+            padding: 30px;
+            background: #222;
+            color: white;
+        }
+
+        @media (max-width: 700px) {
+
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .admin-dashboard-container {
+                margin: 25px 15px;
+                padding: 20px;
+            }
+
+        }
+
+    </style>
+
 </head>
 
 <body>
 
-    <div class="navbar">
+    <nav class="navbar">
 
         <div class="logo">
             CineVerse
         </div>
 
-
         <div class="nav-links">
 
-            <a href="/cineVerse/cineVerse/views/Admin/admin_dashboard.php">
+            <a href="/cineVerse/cineVerse/views/Admin/admin_dashboard.php" class="active">
                 Dashboard
             </a>
 
@@ -60,38 +134,70 @@ $adminName = htmlspecialchars($_SESSION["admin_name"]);
             <a href="/cineVerse/cineVerse/controllers/manageCustomers.php">
                 Manage Customers
             </a>
+
+            <a href="/cineVerse/cineVerse/controllers/adminPaymentHistory.php">
+                All Payments
+            </a>
+
         </div>
 
+        <div class="user">
 
-    </div>
+            Welcome,
+            <?php echo htmlspecialchars($adminName); ?>
 
-    <div class="user">
+            |
 
-        Welcome, <?php echo $adminName; ?> ||
+            <a href="../../controllers/logout.php">
+                Logout
+            </a>
 
-        <a href="../../controllers/logout.php">Logout</a>
+        </div>
 
-    </div>
+    </nav>
 
-    </div>
 
-    <div class="main-content">
+    <main class="main-content">
 
-        <div class="dashboard-container">
+        <section class="admin-dashboard-container">
 
             <h1>Admin Dashboard</h1>
 
-            <p>Welcome, <?php echo $adminName; ?></p>
+            <p>
+                Welcome,
+                <strong><?php echo htmlspecialchars($adminName); ?></strong>
+            </p>
 
-        </div>
+            <p>
+                Manage staff, customers and payment records from your dashboard.
+            </p>
 
-    </div>
+            <div class="admin-links">
 
-    <div class="footer">
+                <a href="/cineVerse/cineVerse/controllers/manageStaff.php">
+                    Manage Staff
+                </a>
+
+                <a href="/cineVerse/cineVerse/controllers/manageCustomers.php">
+                    Manage Customers
+                </a>
+
+                <a href="/cineVerse/cineVerse/controllers/adminPaymentHistory.php">
+                    View All Payments
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer class="footer">
 
         <div class="footer-left">
 
-            <h1>CineVerse</h1>
+            <h2>CineVerse</h2>
 
             <p>
                 Level 8 of the Bashundhara City Shopping<br>
@@ -103,7 +209,7 @@ $adminName = htmlspecialchars($_SESSION["admin_name"]);
 
         <div class="footer-right">
 
-            <h1>Contact</h1>
+            <h2>Contact</h2>
 
             <p>cineverse@gmail.com</p>
 
@@ -111,7 +217,7 @@ $adminName = htmlspecialchars($_SESSION["admin_name"]);
 
         </div>
 
-    </div>
+    </footer>
 
 </body>
 
