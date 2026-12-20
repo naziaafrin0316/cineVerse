@@ -1,3 +1,4 @@
+
 <?php
 
 require_once __DIR__ . "/dbConnect.php";
@@ -323,6 +324,119 @@ function getCustomerShowtimeById(int $showId, int $movieId): ?array
     $stmt->close();
 
     return $showtime ?: null;
+}
+
+
+// Delete a Customer Account After Password Verification
+function deleteCustomerAccount(int $customerId, string $password): bool
+{
+    global $conn;
+
+    if ($customerId <= 0 || $password === "") {
+        return false;
+    }
+
+    try {
+
+        mysqli_begin_transaction($conn);
+
+        $selectSql = "SELECT password, status
+                      FROM customer
+                      WHERE customer_id = ?
+                      LIMIT 1
+                      FOR UPDATE";
+
+        $selectStmt = mysqli_prepare($conn, $selectSql);
+
+        if (!$selectStmt) {
+            throw new RuntimeException("Unable to verify the customer account.");
+        }
+
+        mysqli_stmt_bind_param($selectStmt, "i", $customerId);
+
+        if (!mysqli_stmt_execute($selectStmt)) {
+            mysqli_stmt_close($selectStmt);
+            throw new RuntimeException("Unable to verify the customer account.");
+        }
+
+        $result = mysqli_stmt_get_result($selectStmt);
+        $customer = mysqli_fetch_assoc($result);
+
+        mysqli_stmt_close($selectStmt);
+
+        if (
+            !$customer ||
+            strtolower(trim((string)$customer["status"])) !== "active"
+        ) {
+            mysqli_rollback($conn);
+            return false;
+        }
+
+        $storedPassword = (string)$customer["password"];
+
+        $passwordMatches = password_verify(
+            $password,
+            $storedPassword
+        );
+
+        // Support older plain-text passwords if any remain.
+        $passwordInfo = password_get_info($storedPassword);
+        $isAlreadyHashed = ($passwordInfo["algo"] !== null);
+
+        if (
+            !$passwordMatches &&
+            !$isAlreadyHashed &&
+            $storedPassword !== "" &&
+            hash_equals($storedPassword, $password)
+        ) {
+            $passwordMatches = true;
+        }
+
+        if (!$passwordMatches) {
+            mysqli_rollback($conn);
+            return false;
+        }
+
+        $deleteSql = "DELETE FROM customer
+                      WHERE customer_id = ?";
+
+        $deleteStmt = mysqli_prepare($conn, $deleteSql);
+
+        if (!$deleteStmt) {
+            throw new RuntimeException("Unable to delete the customer account.");
+        }
+
+        mysqli_stmt_bind_param($deleteStmt, "i", $customerId);
+
+        if (!mysqli_stmt_execute($deleteStmt)) {
+            mysqli_stmt_close($deleteStmt);
+            throw new RuntimeException("Unable to delete the customer account.");
+        }
+
+        $deleted = mysqli_stmt_affected_rows($deleteStmt) === 1;
+
+        mysqli_stmt_close($deleteStmt);
+
+        if (!$deleted) {
+            mysqli_rollback($conn);
+            return false;
+        }
+
+        mysqli_commit($conn);
+
+        return true;
+
+    } catch (Throwable $error) {
+
+        mysqli_rollback($conn);
+
+        error_log(
+            "CineVerse customer account deletion error: " .
+            $error->getMessage()
+        );
+
+        return false;
+    }
 }
 
 ?>

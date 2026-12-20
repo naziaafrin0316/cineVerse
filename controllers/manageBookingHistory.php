@@ -12,16 +12,12 @@ if (
     exit;
 }
 
-require_once __DIR__ . "/../models/bookingModel.php";
+require_once __DIR__ . "/../models/bookingHistoryModel.php";
 
-
-// Search Booking History
 $searchTerm = trim($_GET["search"] ?? "");
 
 $bookingList = getBookingHistory($searchTerm);
 
-
-// Load View
 require_once __DIR__ . "/../views/staff/booking_history.php";
 
 ?>

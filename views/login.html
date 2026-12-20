@@ -103,15 +103,24 @@
 
         const message = document.getElementById("login-message");
 
-        // Restore the email and role after an unsuccessful login.
         const params = new URLSearchParams(window.location.search);
 
         emailInput.value = params.get("email") || "";
         roleInput.value = params.get("role") || "";
 
-        if (params.has("error")) {
+        // Show account deletion success message.
+        if (params.get("account_deleted") === "1") {
+
+            message.textContent =
+                "Your CineVerse account has been permanently deleted.";
+
+            message.style.color = "green";
+
+        } else if (params.has("error")) {
+
             message.textContent = params.get("error");
             message.style.color = "#e50914";
+
         }
 
         loginForm.addEventListener("submit", function(event) {

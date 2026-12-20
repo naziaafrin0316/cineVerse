@@ -11,7 +11,7 @@ if (
     exit;
 }
 
-require_once __DIR__ . "/../models/bookingModel.php";
+require_once __DIR__ . "/../models/adminPaymentHistoryModel.php";
 
 $paymentHistory = getAllPaymentHistory();
 

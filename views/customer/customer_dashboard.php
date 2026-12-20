@@ -69,6 +69,16 @@ $customerName = $_SESSION["customer_name"] ?? "Customer";
             background-color: #b20710;
         }
 
+        .account-management {
+            margin-top: 28px;
+            font-size: 14px;
+        }
+
+        .account-management a {
+            color: #b20710;
+            text-decoration: underline;
+        }
+
         @media (max-width: 600px) {
 
             .navbar {
@@ -167,6 +177,12 @@ $customerName = $_SESSION["customer_name"] ?? "Customer";
                 </a>
 
             </div>
+
+            <p class="account-management">
+                <a href="delete_account.php">
+                    Delete my account
+                </a>
+            </p>
 
         </section>
 
