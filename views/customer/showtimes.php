@@ -6,7 +6,7 @@ if (
     !isset($movie) ||
     !isset($showtimes)
 ) {
-    header("Location: /cineVerse/cineVerse/views/login.html");
+    header("Location: " . CINEVERSE_BASE_URL . "/views/login.html");
     exit;
 }
 
@@ -47,7 +47,7 @@ function formatCustomerShowTime(string $timeRange): string
 
     <title>Select Showtime - CineVerse</title>
 
-    <link rel="stylesheet" href="/cineVerse/cineVerse/views/css/style.css">
+    <link rel="stylesheet" href="<?php echo CINEVERSE_BASE_URL; ?>/views/css/style.css">
 
     <style>
         .page-heading {
@@ -179,19 +179,19 @@ function formatCustomerShowTime(string $timeRange): string
 
         <div class="nav-links">
 
-            <a href="/cineVerse/cineVerse/views/customer/customer_dashboard.php">
+            <a href="<?php echo CINEVERSE_BASE_URL; ?>/views/customer/customer_dashboard.php">
                 Dashboard
             </a>
 
-            <a href="/cineVerse/cineVerse/controllers/customerNowShowing.php">
+            <a href="<?php echo CINEVERSE_BASE_URL; ?>/controllers/customerNowShowing.php">
                 Now Showing
             </a>
 
-            <a href="/cineVerse/cineVerse/controllers/customerUpcoming.php">
+            <a href="<?php echo CINEVERSE_BASE_URL; ?>/controllers/customerUpcoming.php">
                 Upcoming Movies
             </a>
 
-            <a href="/cineVerse/cineVerse/controllers/customerPaymentHistory.php">
+            <a href="<?php echo CINEVERSE_BASE_URL; ?>/controllers/customerPaymentHistory.php">
                 Payment History
             </a>
 
@@ -203,7 +203,8 @@ function formatCustomerShowTime(string $timeRange): string
             <?php echo htmlspecialchars($_SESSION["customer_name"] ?? "Customer"); ?>
 
             |
-            <a href="/cineVerse/cineVerse/controllers/customerLogout.php">
+
+            <a href="<?php echo CINEVERSE_BASE_URL; ?>/controllers/customerLogout.php">
                 Logout
             </a>
 
@@ -226,7 +227,7 @@ function formatCustomerShowTime(string $timeRange): string
             <?php if (!empty($movie["thumbnail"])) { ?>
 
                 <img
-                    src="/cineVerse/cineVerse/views/assets/images/posters/<?php echo rawurlencode(basename($movie["thumbnail"])); ?>"
+                    src="<?php echo CINEVERSE_BASE_URL; ?>/views/assets/images/posters/<?php echo rawurlencode(basename($movie["thumbnail"])); ?>"
                     alt="Movie poster"
                 >
 
@@ -268,7 +269,7 @@ function formatCustomerShowTime(string $timeRange): string
 
                 <a
                     class="button"
-                    href="/cineVerse/cineVerse/controllers/customerNowShowing.php"
+                    href="<?php echo CINEVERSE_BASE_URL; ?>/controllers/customerNowShowing.php"
                 >
                     Back to Movies
                 </a>
@@ -279,7 +280,7 @@ function formatCustomerShowTime(string $timeRange): string
 
             <form
                 method="POST"
-                action="/cineVerse/cineVerse/controllers/customerSelectShowtime.php"
+                action="<?php echo CINEVERSE_BASE_URL; ?>/controllers/customerSelectShowtime.php"
             >
 
                 <input

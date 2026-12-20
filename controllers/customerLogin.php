@@ -1,3 +1,4 @@
+
 <?php
 
 session_start();
@@ -71,7 +72,7 @@ if ($error === "") {
 
                 setcookie("remembered_customer_email", $email, [
                     "expires" => time() + (86400 * 30),
-                    "path" => "/cineVerse/cineVerse/",
+                    "path" => "/",
                     "httponly" => true,
                     "samesite" => "Lax"
                 ]);
@@ -80,7 +81,7 @@ if ($error === "") {
 
                 setcookie("remembered_customer_email", "", [
                     "expires" => time() - 3600,
-                    "path" => "/cineVerse/cineVerse/",
+                    "path" => "/",
                     "httponly" => true,
                     "samesite" => "Lax"
                 ]);

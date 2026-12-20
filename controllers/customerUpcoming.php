@@ -1,3 +1,4 @@
+
 <?php
 
 session_start();
@@ -6,7 +7,7 @@ if (
     !isset($_SESSION["customer_id"]) ||
     ($_SESSION["user_role"] ?? "") !== "customer"
 ) {
-    header("Location: ../views/customer/customer_login.php");
+    header("Location: ../views/login.html");
     exit;
 }
 

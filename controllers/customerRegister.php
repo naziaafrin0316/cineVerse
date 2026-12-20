@@ -1,3 +1,4 @@
+
 <?php
 
 session_start();
@@ -80,10 +81,11 @@ if (empty($errors)) {
         )
     ) {
 
-        $_SESSION["customer_register_success"] =
-            "Registration successful! Please log in.";
-
-        header("Location: ../views/customer/customer_login.php");
+        header(
+            "Location: ../views/login.html?registered=1&email=" .
+            urlencode($email) .
+            "&role=customer"
+        );
         exit;
 
     } else {

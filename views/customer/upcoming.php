@@ -29,7 +29,7 @@ function upcomingMovieDate($date)
 
     <title><?php echo htmlspecialchars($pageTitle); ?> - CineVerse</title>
 
-    <link rel="stylesheet" href="/cineVerse/cineVerse/views/css/style.css">
+    <link rel="stylesheet" href="<?php echo CINEVERSE_BASE_URL; ?>/views/css/style.css">
 
     <style>
 
@@ -122,22 +122,22 @@ function upcomingMovieDate($date)
 
         <div class="nav-links">
 
-            <a href="/cineVerse/cineVerse/views/customer/customer_dashboard.php">
+            <a href="<?php echo CINEVERSE_BASE_URL; ?>/views/customer/customer_dashboard.php">
                 Dashboard
             </a>
 
-            <a href="/cineVerse/cineVerse/controllers/customerNowShowing.php">
+            <a href="<?php echo CINEVERSE_BASE_URL; ?>/controllers/customerNowShowing.php">
                 Now Showing
             </a>
 
             <a
-                href="/cineVerse/cineVerse/controllers/customerUpcoming.php"
+                href="<?php echo CINEVERSE_BASE_URL; ?>/controllers/customerUpcoming.php"
                 class="active"
             >
                 Upcoming Movies
             </a>
 
-            <a href="/cineVerse/cineVerse/controllers/customerPaymentHistory.php">
+            <a href="<?php echo CINEVERSE_BASE_URL; ?>/controllers/customerPaymentHistory.php">
                 Payment History
             </a>
 
@@ -150,7 +150,7 @@ function upcomingMovieDate($date)
 
             |
 
-            <a href="/cineVerse/cineVerse/controllers/customerLogout.php">
+            <a href="<?php echo CINEVERSE_BASE_URL; ?>/controllers/customerLogout.php">
                 Logout
             </a>
 
@@ -192,7 +192,7 @@ function upcomingMovieDate($date)
 
                             <img
                                 class="movie-poster"
-                                src="/cineVerse/cineVerse/views/assets/images/posters/<?php echo rawurlencode(basename($movie["thumbnail"])); ?>"
+                                src="<?php echo CINEVERSE_BASE_URL; ?>/views/assets/images/posters/<?php echo rawurlencode(basename($movie["thumbnail"])); ?>"
                                 alt="<?php echo htmlspecialchars($movie["movie_name"]); ?> poster"
                                 onerror="this.style.display='none';"
                             >

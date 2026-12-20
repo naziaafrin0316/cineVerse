@@ -29,7 +29,7 @@ function customerMovieDate($date)
 
     <title><?php echo htmlspecialchars($pageTitle); ?> - CineVerse</title>
 
-    <link rel="stylesheet" href="/cineVerse/cineVerse/views/css/style.css">
+    <link rel="stylesheet" href="<?php echo CINEVERSE_BASE_URL; ?>/views/css/style.css">
 
     <style>
 
@@ -126,22 +126,22 @@ function customerMovieDate($date)
 
         <div class="nav-links">
 
-            <a href="/cineVerse/cineVerse/views/customer/customer_dashboard.php">
+            <a href="<?php echo CINEVERSE_BASE_URL; ?>/views/customer/customer_dashboard.php">
                 Dashboard
             </a>
 
             <a
-                href="/cineVerse/cineVerse/controllers/customerNowShowing.php"
+                href="<?php echo CINEVERSE_BASE_URL; ?>/controllers/customerNowShowing.php"
                 class="active"
             >
                 Now Showing
             </a>
 
-            <a href="/cineVerse/cineVerse/controllers/customerUpcoming.php">
+            <a href="<?php echo CINEVERSE_BASE_URL; ?>/controllers/customerUpcoming.php">
                 Upcoming Movies
             </a>
 
-            <a href="/cineVerse/cineVerse/controllers/customerPaymentHistory.php">
+            <a href="<?php echo CINEVERSE_BASE_URL; ?>/controllers/customerPaymentHistory.php">
                 Payment History
             </a>
 
@@ -154,7 +154,7 @@ function customerMovieDate($date)
 
             |
 
-            <a href="/cineVerse/cineVerse/controllers/customerLogout.php">
+            <a href="<?php echo CINEVERSE_BASE_URL; ?>/controllers/customerLogout.php">
                 Logout
             </a>
 
@@ -196,7 +196,7 @@ function customerMovieDate($date)
 
                             <img
                                 class="movie-poster"
-                                src="/cineVerse/cineVerse/views/assets/images/posters/<?php echo rawurlencode(basename($movie["thumbnail"])); ?>"
+                                src="<?php echo CINEVERSE_BASE_URL; ?>/views/assets/images/posters/<?php echo rawurlencode(basename($movie["thumbnail"])); ?>"
                                 alt="<?php echo htmlspecialchars($movie["movie_name"]); ?> poster"
                                 onerror="this.style.display='none';"
                             >
@@ -247,7 +247,7 @@ function customerMovieDate($date)
 
                             <a
                                 class="button"
-                                href="/cineVerse/cineVerse/views/customer/time_slot.php?movie_id=<?php echo (int)$movie["movie_id"]; ?>"
+                                href="<?php echo CINEVERSE_BASE_URL; ?>/views/customer/time_slot.php?movie_id=<?php echo (int)$movie["movie_id"]; ?>"
                             >
                                 Book Now
                             </a>

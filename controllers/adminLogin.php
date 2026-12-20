@@ -74,7 +74,7 @@ if (empty($error)) {
 
                 setcookie("remembered_admin_email", $email, [
                     "expires" => time() + (86400 * 30),
-                    "path" => "/cineVerse/cineVerse/",
+                    "path" => "/",
                     "httponly" => true,
                     "samesite" => "Lax"
                 ]);
@@ -84,7 +84,9 @@ if (empty($error)) {
 
                 setcookie("remembered_admin_email", "", [
                     "expires" => time() - 3600,
-                    "path" => "/cineVerse/cineVerse/"
+                    "path" => "/",
+                    "httponly" => true,
+                    "samesite" => "Lax"
                 ]);
 
             }

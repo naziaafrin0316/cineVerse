@@ -7,7 +7,7 @@ if (
     !isset($bookingTotal) ||
     !isset($_SESSION["customer_id"])
 ) {
-    header("Location: /cineVerse/cineVerse/controllers/customerNowShowing.php");
+    header("Location: " . CINEVERSE_BASE_URL . "/controllers/customerNowShowing.php");
     exit;
 }
 
@@ -26,7 +26,7 @@ $paymentError = (string)($paymentError ?? "");
 
     <title>Card Payment - CineVerse</title>
 
-    <link rel="stylesheet" href="/cineVerse/cineVerse/views/css/style.css">
+    <link rel="stylesheet" href="<?php echo CINEVERSE_BASE_URL; ?>/views/css/style.css">
 
     <style>
 
@@ -194,19 +194,19 @@ $paymentError = (string)($paymentError ?? "");
 
         <div class="nav-links">
 
-            <a href="/cineVerse/cineVerse/views/customer/customer_dashboard.php">
+            <a href="<?php echo CINEVERSE_BASE_URL; ?>/views/customer/customer_dashboard.php">
                 Dashboard
             </a>
 
-            <a href="/cineVerse/cineVerse/controllers/customerNowShowing.php">
+            <a href="<?php echo CINEVERSE_BASE_URL; ?>/controllers/customerNowShowing.php">
                 Now Showing
             </a>
 
-            <a href="/cineVerse/cineVerse/controllers/customerUpcoming.php">
+            <a href="<?php echo CINEVERSE_BASE_URL; ?>/controllers/customerUpcoming.php">
                 Upcoming Movies
             </a>
 
-            <a href="/cineVerse/cineVerse/controllers/customerPaymentHistory.php">
+            <a href="<?php echo CINEVERSE_BASE_URL; ?>/controllers/customerPaymentHistory.php">
                 Payment History
             </a>
 
@@ -219,7 +219,7 @@ $paymentError = (string)($paymentError ?? "");
 
             |
 
-            <a href="/cineVerse/cineVerse/controllers/customerLogout.php">
+            <a href="<?php echo CINEVERSE_BASE_URL; ?>/controllers/customerLogout.php">
                 Logout
             </a>
 
@@ -320,7 +320,7 @@ $paymentError = (string)($paymentError ?? "");
 
             <form
                 method="POST"
-                action="/cineVerse/cineVerse/controllers/customerCompleteBooking.php"
+                action="<?php echo CINEVERSE_BASE_URL; ?>/controllers/customerCompleteBooking.php"
                 id="payment-form"
             >
 
@@ -451,7 +451,7 @@ $paymentError = (string)($paymentError ?? "");
 
             <a
                 class="back-link"
-                href="/cineVerse/cineVerse/controllers/customerSeats.php"
+                href="<?php echo CINEVERSE_BASE_URL; ?>/controllers/customerSeats.php"
             >
                 Back to Seat Selection
             </a>
