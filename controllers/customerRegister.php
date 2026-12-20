@@ -1,4 +1,3 @@
-
 <?php
 
 session_start();
@@ -17,47 +16,57 @@ $gender = strtolower(trim($_POST["gender"] ?? ""));
 $password = $_POST["password"] ?? "";
 $confirmPassword = $_POST["confirm_password"] ?? "";
 
-$error = "";
+$errors = [];
 
 
 // Validate Name
 if (strlen($name) < 2 || strlen($name) > 100) {
-    $error = "Name must contain between 2 and 100 characters.";
+    $errors["fullname"] =
+        "Name must contain between 2 and 100 characters.";
 }
+
 
 // Validate Email
-else if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    $error = "Enter a valid email address.";
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    $errors["email"] = "Enter a valid email address.";
+} else if (customerEmailExists($email)) {
+    $errors["email"] =
+        "This email address is already registered.";
 }
+
 
 // Validate Phone
-else if (!preg_match("/^01[3-9][0-9]{8}$/", $phone)) {
-    $error = "Enter a valid 11-digit Bangladesh phone number.";
+if (!preg_match("/^01[3-9][0-9]{8}$/", $phone)) {
+    $errors["phone"] =
+        "Enter a valid 11-digit Bangladesh phone number.";
 }
+
 
 // Validate Gender
-else if (!in_array($gender, ["male", "female"], true)) {
-    $error = "Please select Male or Female.";
+if (!in_array($gender, ["male", "female"], true)) {
+    $errors["gender"] = "Please select Male or Female.";
 }
+
 
 // Validate Password
-else if (strlen($password) < 8) {
-    $error = "Password must contain at least 8 characters.";
+if (strlen($password) < 8) {
+    $errors["password"] =
+        "Password must contain at least 8 characters.";
 }
+
 
 // Confirm Password
-else if ($password !== $confirmPassword) {
-    $error = "Passwords do not match.";
-}
-
-// Check Duplicate Email
-else if (customerEmailExists($email)) {
-    $error = "This email address is already registered.";
+if ($confirmPassword === "") {
+    $errors["confirm_password"] =
+        "Please confirm your password.";
+} else if ($password !== $confirmPassword) {
+    $errors["confirm_password"] =
+        "Passwords do not match.";
 }
 
 
 // Register Customer
-if ($error === "") {
+if (empty($errors)) {
 
     $passwordHash = password_hash($password, PASSWORD_DEFAULT);
 
@@ -77,16 +86,18 @@ if ($error === "") {
         header("Location: ../views/customer/customer_login.php");
         exit;
 
-    }
-    else {
-        $error = "Registration failed. Please try again.";
+    } else {
+
+        $errors["general"] =
+            "Registration failed. Please try again.";
+
     }
 
 }
 
 
 // Preserve Form Data
-$_SESSION["customer_register_error"] = $error;
+$_SESSION["customer_register_errors"] = $errors;
 
 $_SESSION["customer_register_values"] = [
     "fullname" => $name,

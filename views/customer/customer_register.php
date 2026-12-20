@@ -5,14 +5,18 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-$error = $_SESSION["customer_register_error"] ?? "";
+$errors = $_SESSION["customer_register_errors"] ?? [];
 $values = $_SESSION["customer_register_values"] ?? [];
+
+if (!is_array($errors)) {
+    $errors = [];
+}
 
 if (!is_array($values)) {
     $values = [];
 }
 
-unset($_SESSION["customer_register_error"]);
+unset($_SESSION["customer_register_errors"]);
 unset($_SESSION["customer_register_values"]);
 
 ?>
@@ -27,7 +31,26 @@ unset($_SESSION["customer_register_values"]);
 
     <title>Customer Registration - CineVerse</title>
 
-    <link rel="stylesheet" href="/cineVerse/cineVerse/views/css/style.css">
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+
+        .field-error {
+            color: #e50914;
+            font-size: 13px;
+            margin-top: 5px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .general-error {
+            color: #e50914;
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+    </style>
 
 </head>
 
@@ -43,17 +66,18 @@ unset($_SESSION["customer_register_values"]);
                 Create your CineVerse account to book movie tickets.
             </p>
 
-            <?php if ($error !== "") { ?>
+            <?php if (!empty($errors["general"])) { ?>
 
-                <p style="color: #e50914; text-align: center;">
-                    <?php echo htmlspecialchars($error); ?>
+                <p class="general-error">
+                    <?php echo htmlspecialchars($errors["general"]); ?>
                 </p>
 
             <?php } ?>
 
             <form
                 method="POST"
-                action="/cineVerse/cineVerse/controllers/customerRegister.php"
+                action="../../controllers/customerRegister.php"
+                novalidate
             >
 
                 <label for="fullname">Full Name:</label>
@@ -69,6 +93,13 @@ unset($_SESSION["customer_register_values"]);
                     required
                 >
 
+                <?php if (!empty($errors["fullname"])) { ?>
+                    <span class="field-error">
+                        <?php echo htmlspecialchars($errors["fullname"]); ?>
+                    </span>
+                <?php } ?>
+
+
                 <label for="email">Email:</label>
 
                 <input
@@ -80,6 +111,13 @@ unset($_SESSION["customer_register_values"]);
                     maxlength="100"
                     required
                 >
+
+                <?php if (!empty($errors["email"])) { ?>
+                    <span class="field-error">
+                        <?php echo htmlspecialchars($errors["email"]); ?>
+                    </span>
+                <?php } ?>
+
 
                 <label for="phone">Phone Number:</label>
 
@@ -94,6 +132,13 @@ unset($_SESSION["customer_register_values"]);
                     value="<?php echo htmlspecialchars($values["phone"] ?? ""); ?>"
                     required
                 >
+
+                <?php if (!empty($errors["phone"])) { ?>
+                    <span class="field-error">
+                        <?php echo htmlspecialchars($errors["phone"]); ?>
+                    </span>
+                <?php } ?>
+
 
                 <label for="gender">Gender:</label>
 
@@ -117,6 +162,13 @@ unset($_SESSION["customer_register_values"]);
 
                 </select>
 
+                <?php if (!empty($errors["gender"])) { ?>
+                    <span class="field-error">
+                        <?php echo htmlspecialchars($errors["gender"]); ?>
+                    </span>
+                <?php } ?>
+
+
                 <label for="password">Password:</label>
 
                 <input
@@ -124,9 +176,14 @@ unset($_SESSION["customer_register_values"]);
                     id="password"
                     name="password"
                     placeholder="Create a password"
-                    minlength="8"
-                    required
                 >
+
+                <?php if (!empty($errors["password"])) { ?>
+                    <span class="field-error">
+                        <?php echo htmlspecialchars($errors["password"]); ?>
+                    </span>
+                <?php } ?>
+
 
                 <label for="confirm_password">Confirm Password:</label>
 
@@ -135,9 +192,14 @@ unset($_SESSION["customer_register_values"]);
                     id="confirm_password"
                     name="confirm_password"
                     placeholder="Enter your password again"
-                    minlength="8"
-                    required
                 >
+
+                <?php if (!empty($errors["confirm_password"])) { ?>
+                    <span class="field-error">
+                        <?php echo htmlspecialchars($errors["confirm_password"]); ?>
+                    </span>
+                <?php } ?>
+
 
                 <input type="submit" value="Register">
 
@@ -149,13 +211,13 @@ unset($_SESSION["customer_register_values"]);
 
                 Already have an account?
 
-                <a href="customer_login.php">Login here</a>
+                <a href="../login.html">Login here</a>
 
             </p>
 
             <p style="text-align: center;">
 
-                <a href="/cineVerse/cineVerse/views/home.html">
+                <a href="../home.html">
                     Back to Home
                 </a>
 
