@@ -66,7 +66,7 @@ unset($_SESSION["add_staff_values"]);
                 Manage Customers
             </a>
 
-            <a href="/cineVerse/cineVerse/views/Admin/payment_history.php">
+            <a href="/cineVerse/cineVerse/controllers/adminPaymentHistory.php">
                 All Payments
             </a>
 
