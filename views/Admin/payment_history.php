@@ -1,4 +1,3 @@
-
 <?php
 
 if (
@@ -32,7 +31,6 @@ if (!is_array($paymentHistory)) {
     <link rel="stylesheet" href="/cineVerse/cineVerse/views/css/style.css">
 
     <style>
-
         * {
             box-sizing: border-box;
         }
@@ -219,7 +217,6 @@ if (!is_array($paymentHistory)) {
             }
 
         }
-
     </style>
 
 </head>
@@ -242,26 +239,23 @@ if (!is_array($paymentHistory)) {
                 Add Staff
             </a>
 
-            <a href="/cineVerse/cineVerse/controllers/updateStaff.php">
+            <a href="/cineVerse/cineVerse/views/Admin/update_staff.php">
                 Update Staff
             </a>
 
-            <a href="/cineVerse/cineVerse/controllers/manageStaff.php">
+            <a href="/cineVerse/cineVerse/views/Admin/manage_staff.php">
                 Manage Staff
             </a>
 
-            <a href="/cineVerse/cineVerse/controllers/deleteStaff.php">
+            <a href="/cineVerse/cineVerse/views/Admin/delete_staff.php">
                 Delete Staff
             </a>
 
-            <a href="/cineVerse/cineVerse/controllers/manageCustomers.php">
+            <a href="/cineVerse/cineVerse/views/Admin/manage_customers.php">
                 Manage Customers
             </a>
 
-            <a
-                href="/cineVerse/cineVerse/controllers/adminPaymentHistory.php"
-                class="active"
-            >
+            <a href="/cineVerse/cineVerse/views/Admin/payment_history.php">
                 All Payments
             </a>
 
@@ -435,8 +429,7 @@ if (!is_array($paymentHistory)) {
 
                 <a
                     href="/cineVerse/cineVerse/views/Admin/admin_dashboard.php"
-                    class="back-button"
-                >
+                    class="back-button">
                     Back to Dashboard
                 </a>
 

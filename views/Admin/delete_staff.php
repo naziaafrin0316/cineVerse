@@ -1,4 +1,3 @@
-
 <?php
 
 if (session_status() === PHP_SESSION_NONE) {
@@ -48,23 +47,23 @@ $success = $success ?? "";
                 Add Staff
             </a>
 
-            <a href="/cineVerse/cineVerse/controllers/updateStaff.php">
+            <a href="/cineVerse/cineVerse/views/Admin/update_staff.php">
                 Update Staff
             </a>
 
-            <a href="/cineVerse/cineVerse/controllers/manageStaff.php">
+            <a href="/cineVerse/cineVerse/views/Admin/manage_staff.php">
                 Manage Staff
             </a>
 
-            <a href="/cineVerse/cineVerse/controllers/deleteStaff.php">
+            <a href="/cineVerse/cineVerse/views/Admin/delete_staff.php">
                 Delete Staff
             </a>
 
-            <a href="/cineVerse/cineVerse/controllers/manageCustomers.php">
+            <a href="/cineVerse/cineVerse/views/Admin/manage_customers.php">
                 Manage Customers
             </a>
 
-            <a href="/cineVerse/cineVerse/controllers/adminPaymentHistory.php">
+            <a href="/cineVerse/cineVerse/views/Admin/payment_history.php">
                 All Payments
             </a>
 
@@ -164,14 +163,12 @@ $success = $success ?? "";
                                     <form
                                         method="POST"
                                         action="/cineVerse/cineVerse/controllers/deleteStaff.php"
-                                        onsubmit="return confirm('Are you sure you want to delete this staff member?');"
-                                    >
+                                        onsubmit="return confirm('Are you sure you want to delete this staff member?');">
 
                                         <input
                                             type="hidden"
                                             name="staff_id"
-                                            value="<?php echo (int)$staff["staff_id"]; ?>"
-                                        >
+                                            value="<?php echo (int)$staff["staff_id"]; ?>">
 
                                         <button type="submit">
                                             Delete

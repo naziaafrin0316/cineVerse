@@ -1,4 +1,3 @@
-
 <?php
 
 if (session_status() === PHP_SESSION_NONE) {
@@ -49,28 +48,27 @@ $success = $success ?? "";
                 Add Staff
             </a>
 
-            <a href="/cineVerse/cineVerse/controllers/updateStaff.php">
+            <a href="/cineVerse/cineVerse/views/Admin/update_staff.php">
                 Update Staff
             </a>
 
-            <a href="/cineVerse/cineVerse/controllers/manageStaff.php">
+            <a href="/cineVerse/cineVerse/views/Admin/manage_staff.php">
                 Manage Staff
             </a>
 
-            <a href="/cineVerse/cineVerse/controllers/deleteStaff.php">
+            <a href="/cineVerse/cineVerse/views/Admin/delete_staff.php">
                 Delete Staff
             </a>
 
-            <a href="/cineVerse/cineVerse/controllers/manageCustomers.php" class="active">
+            <a href="/cineVerse/cineVerse/views/Admin/manage_customers.php">
                 Manage Customers
             </a>
 
-            <a href="/cineVerse/cineVerse/controllers/adminPaymentHistory.php">
+            <a href="/cineVerse/cineVerse/views/Admin/payment_history.php">
                 All Payments
             </a>
 
         </div>
-
         <div class="user">
 
             Welcome,
@@ -117,8 +115,7 @@ $success = $success ?? "";
             <form
                 id="customerSearchForm"
                 method="GET"
-                action="/cineVerse/cineVerse/controllers/manageCustomers.php"
-            >
+                action="/cineVerse/cineVerse/controllers/manageCustomers.php">
 
                 <input
                     type="text"
@@ -126,8 +123,7 @@ $success = $success ?? "";
                     name="search"
                     placeholder="Search by name, email or phone"
                     value="<?php echo htmlspecialchars($searchTerm); ?>"
-                    style="width: 300px; padding: 10px; border: 1px solid #cccccc; border-radius: 5px;"
-                >
+                    style="width: 300px; padding: 10px; border: 1px solid #cccccc; border-radius: 5px;">
 
                 <button type="submit">
                     Search
@@ -135,8 +131,7 @@ $success = $success ?? "";
 
                 <a
                     href="/cineVerse/cineVerse/controllers/manageCustomers.php"
-                    class="button"
-                >
+                    class="button">
                     Show All
                 </a>
 
@@ -144,8 +139,7 @@ $success = $success ?? "";
 
             <p
                 id="customerSearchMessage"
-                style="color: #666; font-size: 13px;"
-            ></p>
+                style="color: #666; font-size: 13px;"></p>
 
             <br>
 
@@ -206,28 +200,24 @@ $success = $success ?? "";
 
                                     <form
                                         method="POST"
-                                        action="/cineVerse/cineVerse/controllers/manageCustomers.php"
-                                    >
+                                        action="/cineVerse/cineVerse/controllers/manageCustomers.php">
 
                                         <input
                                             type="hidden"
                                             name="customer_id"
-                                            value="<?php echo htmlspecialchars($customer["customer_id"]); ?>"
-                                        >
+                                            value="<?php echo htmlspecialchars($customer["customer_id"]); ?>">
 
                                         <input
                                             type="hidden"
                                             name="search"
-                                            value="<?php echo htmlspecialchars($searchTerm); ?>"
-                                        >
+                                            value="<?php echo htmlspecialchars($searchTerm); ?>">
 
                                         <?php if ($customer["status"] == "active") { ?>
 
                                             <input
                                                 type="hidden"
                                                 name="status"
-                                                value="inactive"
-                                            >
+                                                value="inactive">
 
                                             <button type="submit">
                                                 Deactivate
@@ -238,8 +228,7 @@ $success = $success ?? "";
                                             <input
                                                 type="hidden"
                                                 name="status"
-                                                value="active"
-                                            >
+                                                value="active">
 
                                             <button type="submit">
                                                 Activate

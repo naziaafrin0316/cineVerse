@@ -1,4 +1,3 @@
-
 <?php
 
 session_start();
@@ -28,7 +27,6 @@ $adminName = $_SESSION["admin_name"] ?? "Admin";
     <link rel="stylesheet" href="../css/style.css">
 
     <style>
-
         .admin-dashboard-container {
             max-width: 1000px;
             margin: 50px auto;
@@ -96,7 +94,6 @@ $adminName = $_SESSION["admin_name"] ?? "Admin";
             }
 
         }
-
     </style>
 
 </head>
@@ -111,7 +108,7 @@ $adminName = $_SESSION["admin_name"] ?? "Admin";
 
         <div class="nav-links">
 
-            <a href="/cineVerse/cineVerse/views/Admin/admin_dashboard.php" class="active">
+            <a href="/cineVerse/cineVerse/views/Admin/admin_dashboard.php">
                 Dashboard
             </a>
 
@@ -119,23 +116,23 @@ $adminName = $_SESSION["admin_name"] ?? "Admin";
                 Add Staff
             </a>
 
-            <a href="/cineVerse/cineVerse/controllers/updateStaff.php">
+            <a href="/cineVerse/cineVerse/views/Admin/update_staff.php">
                 Update Staff
             </a>
 
-            <a href="/cineVerse/cineVerse/controllers/manageStaff.php">
+            <a href="/cineVerse/cineVerse/views/Admin/manage_staff.php">
                 Manage Staff
             </a>
 
-            <a href="/cineVerse/cineVerse/controllers/deleteStaff.php">
+            <a href="/cineVerse/cineVerse/views/Admin/delete_staff.php">
                 Delete Staff
             </a>
 
-            <a href="/cineVerse/cineVerse/controllers/manageCustomers.php">
+            <a href="/cineVerse/cineVerse/views/Admin/manage_customers.php">
                 Manage Customers
             </a>
 
-            <a href="/cineVerse/cineVerse/controllers/adminPaymentHistory.php">
+            <a href="/cineVerse/cineVerse/views/Admin/payment_history.php">
                 All Payments
             </a>
 

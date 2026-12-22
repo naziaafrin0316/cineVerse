@@ -37,7 +37,7 @@ $staffList = $staffList ?? [];
             CineVerse
         </div>
 
-        <div class="nav-links">
+       <div class="nav-links">
 
             <a href="/cineVerse/cineVerse/views/Admin/admin_dashboard.php">
                 Dashboard
@@ -47,23 +47,23 @@ $staffList = $staffList ?? [];
                 Add Staff
             </a>
 
-            <a href="/cineVerse/cineVerse/controllers/updateStaff.php">
+            <a href="/cineVerse/cineVerse/views/Admin/update_staff.php">
                 Update Staff
             </a>
 
-            <a href="/cineVerse/cineVerse/controllers/manageStaff.php">
+            <a href="/cineVerse/cineVerse/views/Admin/manage_staff.php">
                 Manage Staff
             </a>
 
-            <a href="/cineVerse/cineVerse/controllers/deleteStaff.php">
+            <a href="/cineVerse/cineVerse/views/Admin/delete_staff.php">
                 Delete Staff
             </a>
 
-            <a href="/cineVerse/cineVerse/controllers/manageCustomers.php">
+            <a href="/cineVerse/cineVerse/views/Admin/manage_customers.php">
                 Manage Customers
             </a>
 
-            <a href="/cineVerse/cineVerse/controllers/adminPaymentHistory.php">
+            <a href="/cineVerse/cineVerse/views/Admin/payment_history.php">
                 All Payments
             </a>
 
